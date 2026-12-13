@@ -34,6 +34,7 @@ async function idbSet(key, val) {
 export const DEFAULT_SETTINGS = {
   chesscomUser: '', lichessUser: '', depth: 14, depthChosen: false, endgameDepth: 30, useCloud: true, autoSync: true,
   puzzleDifficulty: 'normal', boardTheme: 'blue', boardChosen: false, lastSync: {},
+  rcGames: 15, rcTc: null, rcFast: true, // Rating Check: how many recent games, which time control (null = the one you play most), faster depth
 };
 
 export const state = {

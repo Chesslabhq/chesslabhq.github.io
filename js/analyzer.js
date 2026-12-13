@@ -9,15 +9,18 @@ export const analyzer = {
   progress: 0,
   token: null,
   events: new EventTarget(),
+  jobOpts: {}, // game id -> { depth, endgameDepth } for jobs that should run faster than the usual settings
 
-  add(ids, front = false) {
+  add(ids, front = false, opts = null) {
     const fresh = ids.filter(id => id !== this.running && !this.queue.includes(id));
+    for (const id of ids) { if (opts) this.jobOpts[id] = opts; else delete this.jobOpts[id]; } // the latest request decides the depth
     if (front) this.queue.unshift(...fresh); else this.queue.push(...fresh);
     this.emit();
     this.loop();
   },
   cancelAll() {
     this.queue = [];
+    this.jobOpts = {};
     if (this.token) this.token.cancelled = true;
     this.emit();
   },
@@ -32,10 +35,12 @@ export const analyzer = {
       this.token = { cancelled: false };
       this.emit();
       const g = state.games[id];
+      const o = this.jobOpts[id] || {};
+      delete this.jobOpts[id];
       if (!g) continue;
       try {
         g.analysis = await analyzeGame(g, {
-          engine: getEngine('bulk'), depth: state.settings.depth, endgameDepth: state.settings.endgameDepth, useCloud: state.settings.useCloud, token: this.token,
+          engine: getEngine('bulk'), depth: o.depth ?? state.settings.depth, endgameDepth: o.endgameDepth ?? state.settings.endgameDepth, useCloud: state.settings.useCloud, token: this.token,
           onProgress: p => { this.progress = p; this.emit(); },
         });
         g.analyzedAt = Date.now();

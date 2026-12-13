@@ -493,3 +493,11 @@ input[type="range"] { accent-color: var(--accent); }
   .course-ch .tbl td:first-child { display: none; }
   .course-ch .tbl td:last-child { margin-top: 6px; }
 }
+
+/* Rating check controls */
+.rc-controls { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-bottom: 16px; }
+.rc-controls label { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.rc-controls select { width: auto; }
+.rc-controls .rc-fast { font-weight: 500; }
+.rc-controls .rc-fast input { width: auto; margin: 0; }
+.rc-status { margin-bottom: 16px; }
